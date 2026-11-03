@@ -22,3 +22,11 @@ The **content** is this repo is licensed under the CC-BY-NC-4.0 license.
 [site]: https://btholt.github.io/complete-intro-to-computer-science
 [fem]: https://www.frontendmasters.com
 [other-repo]: https://github.com/btholt/complete-intro-to-computer-science
+
+## Local development and verification
+
+Use Node.js 26 LTS and npm. Run `npm ci`, then `npm start` for the visualizers, `npm run build` for the production bundle, or `npm test -- --runInBand` for the exercise tests.
+
+The HTML entry uses an explicit module script for `src/index.js`, as required by current Parcel. Parcel 2.16, Babel 7, and Jest 29 are tested together. The exercise implementations remain intentionally incomplete: 50 tests pass and 46 are skipped across 38 suites. The tree and sorting pages are demonstrations and exercise starting points, not completed algorithm implementations.
+
+The November 3, 2026 local npm audit dropped from 139 package findings (including 9 critical and 52 high) to 20 (16 moderate and 4 low), with no new advisory IDs. Two distinct advisories remain in the Jest development dependency tree. This is a partial security update, not a clean audit. The production build and browser navigation between the tree and sorting pages were checked; no deployment was performed.
